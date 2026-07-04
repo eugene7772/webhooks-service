@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-create-audit-schema-and-config-tables" author="codex">
+        <sqlFile path="db/changelog/sql/001-create-audit-schema-and-config-tables.sql"
+                 relativeToChangelogFile="false"/>
+    </changeSet>
+
+    <changeSet id="002-seed-mvp-sources-and-routes" author="codex">
+        <sqlFile path="db/changelog/sql/002-seed-mvp-sources-and-routes.sql"
+                 relativeToChangelogFile="false"/>
+    </changeSet>
+
+    <changeSet id="003-create-event-audit-tables" author="codex">
+        <sqlFile path="db/changelog/sql/003-create-event-audit-tables.sql"
+                 relativeToChangelogFile="false"/>
+    </changeSet>
+</databaseChangeLog>

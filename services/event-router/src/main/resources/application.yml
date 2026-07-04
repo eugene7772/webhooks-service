@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: event-router
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      ack-mode: record
+    producer:
+      transaction-id-prefix: ${KAFKA_TRANSACTION_ID_PREFIX:event-router-${HOSTNAME:${random.uuid}}-tx-}
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+    consumer:
+      group-id: event-router-config
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        isolation.level: read_committed
+
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  health:
+    readinessstate:
+      enabled: true
+    livenessstate:
+      enabled: true
+
+app:
+  router:
+    publish-timeout: 5s
+    raw-consumer-group-id: event-router
+    max-attempts: 3
+    retry-1-delay: 1m
+    retry-2-delay: 5m
+    retry-3-delay: 30m
+  kafka:
+    topics:
+      route-config: platform.route-config.v1
+      raw-webhooks: raw.webhooks.v1
+      audit-events: audit.events.v1
+      router-retry-1m: router.retry.1m.v1
+      router-retry-5m: router.retry.5m.v1
+      router-retry-30m: router.retry.30m.v1
+      router-dlq: router.dlq.v1
+      replay-commands: replay.commands.v1

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webhooks-config
+  namespace: webhooks
+  labels:
+    app.kubernetes.io/part-of: webhooks-service
+data:
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  POSTGRES_URL: "jdbc:postgresql://postgres:5432/postgres"
+  POSTGRES_USER: "postgres"

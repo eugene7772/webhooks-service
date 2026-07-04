@@ -1,0 +1,15 @@
+.idea/
+*.iml
+
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+.env
+!.env.example
+
+logs/
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db
